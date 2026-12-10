@@ -1,12 +1,14 @@
 services:
   - type: web
-    name: cambridge-clubs-api
+    name: abc-school-clubs-api
     runtime: node
     rootDir: backend
     buildCommand: npm install --legacy-peer-deps
     startCommand: node server.js
     envVars:
-      - key: MONGODB_URI
+      - key: DATABASE_URL
+        sync: false
+      - key: POSTGRES_URL
         sync: false
       - key: CLOUDINARY_CLOUD_NAME
         sync: false

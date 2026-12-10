@@ -1155,133 +1155,469 @@ header {
   gap: 6px;
 }
 
-/* ─── In-App Club Join Application Modal ─────────────────────────────────── */
+/* ─── In-App Club Join Application Modal (Architectural Split Design) ─────── */
 .cc-join-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(6px);
+  background: rgba(15, 28, 41, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   z-index: 4200;
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
+  padding: clamp(14px, 3vw, 28px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 180ms;
 }
 
-.cc-join-backdrop.is-open { display: flex; }
+.cc-join-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s linear 0s;
+}
 
 .cc-join-card {
-  width: 100%;
-  max-width: 470px;
+  width: min(860px, 100%);
+  max-width: 860px;
+  max-height: 92dvh;
   background: #FFFFFF;
-  border-radius: 18px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 26px 65px rgba(15, 23, 42, 0.28);
+  border-radius: 26px;
+  border: 1px solid rgba(15, 28, 41, 0.12);
+  box-shadow: 0 30px 75px rgba(15, 28, 41, 0.3);
   overflow: hidden;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
-  color: #0F172A;
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: #0F1C29;
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), opacity 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.cc-join-head {
-  padding: 18px 22px;
-  background: linear-gradient(135deg, #1B2A3A 0%, #8B1D2C 100%);
-  color: #FFFFFF;
+.cc-join-backdrop.is-open .cc-join-card {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1), opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cc-join-aside {
+  position: relative;
+  background: #F8F7F3;
+  padding: clamp(24px, 3.6vw, 36px);
+  border-right: 1px solid rgba(15, 28, 41, 0.1);
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 24px;
+  overflow: hidden;
 }
 
-.cc-join-title {
-  margin: 0;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-
-.cc-join-close {
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.14);
-  color: #FFFFFF;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.cc-join-body {
-  padding: 20px 22px 22px;
+.cc-join-aside-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+.cc-join-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Champ', 'DM Sans', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: #0F1C29;
+}
+
+.cc-join-brand-mark span {
+  font-family: 'Hello Organichand', Georgia, serif;
+  font-size: 1.15em;
+  font-weight: 400;
+  color: #8B1D2C;
+}
+
+.cc-join-title {
+  margin: 4px 0 0;
+  font-family: 'Champ', 'DM Sans', sans-serif;
+  font-size: clamp(2.05rem, 3.6vw, 2.75rem);
+  font-weight: 900;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: #0F1C29;
+  text-wrap: balance;
+}
+
+.cc-join-title em {
+  font-family: 'Hello Organichand', 'Degular', Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--club-accent, #8B1D2C);
+  font-size: 1.06em;
+  display: inline-block;
+}
+
+.cc-join-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.52;
+  color: #475569;
+  max-width: 28ch;
+}
+
+.cc-join-mode-switch {
+  position: relative;
+  z-index: 2;
+  background: #EFEDE5;
+  border: 1px solid rgba(15, 28, 41, 0.1);
+  border-radius: 16px;
+  padding: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-join-mode-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.cc-join-mode-btn.is-active {
+  background: #FFFFFF;
+  color: #0F1C29;
+  box-shadow: 0 4px 14px rgba(15, 28, 41, 0.08);
+}
+
+.cc-join-mode-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(15, 28, 41, 0.18);
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.cc-join-mode-btn.is-active .cc-join-mode-dot {
+  background: #8B1D2C;
+  transform: scale(1.15);
+}
+
+.cc-join-aside-waves {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -10px;
+  height: 132px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cc-join-aside-waves svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cc-join-main {
+  background: #FFFFFF;
+  padding: clamp(22px, 3.5vw, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.cc-join-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(15, 28, 41, 0.1);
+}
+
+.cc-join-panel-heading {
+  margin: 0;
+  font-family: 'Champ', 'DM Sans', sans-serif;
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0F1C29;
+}
+
+.cc-join-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(15, 28, 41, 0.14);
+  background: #F8F7F3;
+  color: #0F1C29;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.cc-join-close:focus-visible {
+  outline: 2px solid #0F1C29;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cc-join-close:hover {
+    background: #0F1C29;
+    color: #FFFFFF;
+    border-color: #0F1C29;
+  }
+}
+
+.cc-join-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .cc-join-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-@media (max-width: 520px) {
-  .cc-join-row { grid-template-columns: 1fr; }
+  gap: 12px;
 }
 
 .cc-join-field label {
   display: block;
-  font-size: 0.74rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #475569;
-  margin-bottom: 5px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: #0F1C29;
+  margin-bottom: 6px;
+}
+
+.cc-join-req {
+  color: #8B1D2C;
+  margin-left: 2px;
 }
 
 .cc-join-field input,
 .cc-join-field textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
-  border: 1px solid #CBD5E1;
-  border-radius: 10px;
+  padding: 11px 14px;
+  border: 1px solid rgba(15, 28, 41, 0.16);
+  border-radius: 12px;
   font-family: inherit;
-  font-size: 0.88rem;
-  color: #0F172A;
-  background: #FFFFFF;
+  font-size: 0.92rem;
+  color: #0F1C29;
+  background: #F8F7F3;
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cc-join-field input::placeholder,
+.cc-join-field textarea::placeholder {
+  color: #64748B;
+  opacity: 1;
+}
+
+.cc-join-field textarea {
+  resize: vertical;
+  min-height: 86px;
+  line-height: 1.45;
 }
 
 .cc-join-field input:focus,
 .cc-join-field textarea:focus {
   outline: none;
-  border-color: #1B2A3A;
-  box-shadow: 0 0 0 3px rgba(27, 42, 58, 0.12);
+  background: #FFFFFF;
+  border-color: #8B1D2C;
+  box-shadow: 0 0 0 3px rgba(139, 29, 44, 0.12);
+}
+
+#ccJoinEnrollment,
+#ccClaimEnrollment,
+#ccClaimCodeInput {
+  font-variant-numeric: tabular-nums;
+}
+
+#ccClaimCodeInput:not(:placeholder-shown) {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─── Scoped Single-Column Layout for Student Password Modal (#sChangePwBackdrop) ─── */
+#sChangePwBackdrop .cc-join-card {
+  grid-template-columns: 1fr;
+  max-width: 470px;
+}
+
+#sChangePwBackdrop .cc-join-head {
+  background: #F8F7F3;
+  color: #0F1C29;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid rgba(15, 28, 41, 0.1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+#sChangePwBackdrop .cc-join-title {
+  margin: 0;
+  font-family: 'Champ', 'DM Sans', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0F1C29;
+}
+
+#sChangePwBackdrop .cc-join-body {
+  padding: 22px 26px 26px;
+}
+
+.cc-join-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
 }
 
 .cc-join-submit {
-  padding: 11px 16px;
-  border-radius: 10px;
+  width: 100%;
+  padding: 13px 22px;
+  border-radius: 999px;
   border: none;
   background: #8B1D2C;
   color: #FFFFFF;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: 0.94rem;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   cursor: pointer;
+  box-shadow: 0 10px 24px rgba(139, 29, 44, 0.22);
+  transition: background-color 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms ease;
 }
 
-.cc-join-submit:hover { background: #741623; }
-.cc-join-submit:disabled { opacity: 0.6; cursor: wait; }
+@media (hover: hover) and (pointer: fine) {
+  .cc-join-submit:hover {
+    background: #711522;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 28px rgba(139, 29, 44, 0.28);
+  }
+}
+
+.cc-join-submit:active { transform: translateY(0) scale(0.985); }
+.cc-join-submit:focus-visible { outline: 2px solid #0F1C29; outline-offset: 3px; }
+.cc-join-submit:disabled { opacity: 0.6; cursor: wait; transform: none; }
 
 .cc-join-status {
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-size: 0.84rem;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
   font-weight: 600;
+  line-height: 1.45;
   display: none;
 }
 
-.cc-join-status.is-error { display: block; background: #FEE2E2; color: #991B1B; }
-.cc-join-status.is-ok { display: block; background: #DCFCE7; color: #166534; }
+.cc-join-status.is-error {
+  display: block;
+  background: #FEF2F2;
+  border: 1px solid rgba(185, 28, 28, 0.24);
+  color: #991B1B;
+}
+
+.cc-join-status.is-ok {
+  display: block;
+  background: #F0FDF4;
+  border: 1px solid rgba(22, 101, 52, 0.22);
+  color: #14532D;
+}
+
+.cc-join-fallback {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #475569;
+  display: none;
+}
+
+.cc-join-fallback a {
+  color: #0F1C29;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 740px) {
+  .cc-join-card {
+    position: relative;
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+  #ccJoinModalBackdrop .cc-join-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    background: #FFFFFF;
+  }
+  .cc-join-aside {
+    border-right: none;
+    border-bottom: 1px solid rgba(15, 28, 41, 0.1);
+    padding: 18px 18px 14px;
+    gap: 12px;
+  }
+  .cc-join-sub { font-size: 0.84rem; }
+  .cc-join-aside-waves { height: 56px; opacity: 0.65; }
+  .cc-join-mode-switch { flex-direction: row; }
+  .cc-join-mode-btn {
+    justify-content: center;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+  .cc-join-mode-dot { display: none; }
+  .cc-join-main {
+    padding: 18px 18px 22px;
+    overflow-y: visible;
+  }
+  .cc-join-body { gap: 11px; }
+  .cc-join-field textarea { min-height: 68px; }
+}
+
+@media (max-width: 520px) {
+  .cc-join-row { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-join-backdrop,
+  .cc-join-card,
+  .cc-join-submit,
+  .cc-join-close {
+    transition: none !important;
+    transform: none !important;
+  }
+}
 
 /* ─── Printable Certificate Modal ────────────────────────────────────────── */
 .cc-cert-backdrop {

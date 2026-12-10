@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b131e" />
+  <title>30-Second School Sandbox — CambridgeClubs</title>
+  <link rel="icon" href="/images/favicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/ccws-theme.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0b131e;
+      color: #f4f6f9;
+      font-family: var(--font-body, 'DM Sans', sans-serif);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .sb-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 660px;
+    }
+    .sb-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 18px;
+    }
+    .sb-top-link:hover { color: #ffffff; text-decoration: underline; }
+    .sb-title {
+      font-family: var(--font-display, 'Champ', sans-serif);
+      font-size: clamp(2.4rem, 5.2vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.94;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .sb-sub {
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.55;
+      margin-bottom: 28px;
+    }
+    .sb-card {
+      background: #ffffff;
+      color: #111824;
+      border: 1px solid rgba(17, 24, 36, 0.14);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .sb-field label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #111824;
+      margin-bottom: 6px;
+    }
+    .sb-field input[type="text"],
+    .sb-field select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(17, 24, 36, 0.24);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #f4f6f9;
+      color: #111824;
+    }
+    .sb-colors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .sb-field input[type="color"] {
+      width: 100%;
+      height: 44px;
+      padding: 2px;
+      border: 1px solid rgba(17, 24, 36, 0.24);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+    }
+    .sb-submit {
+      height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: #8b1d2c;
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 200ms var(--aw-ease);
+    }
+    .sb-submit:hover {
+      background: #a62436;
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body data-aw-webgl data-aw-gl-base="#0b131e" data-aw-gl-accent="#8b1d2c" data-aw-gl-brass="#c9a449">
+  <main class="sb-wrap" data-aw-reveal>
+    <a href="/explore.html" class="sb-top-link">&larr; Back to Explore</a>
+    <h1 class="sb-title">Preview your school's club portal</h1>
+    <p class="sb-sub">Enter a school name and brand palette to open a live preview directly inside CambridgeClubs.</p>
+
+    <form id="sandboxForm" class="sb-card">
+      <div class="sb-field">
+        <label for="sbSchoolName">School Name</label>
+        <input type="text" id="sbSchoolName" placeholder="e.g. Delhi Public School, Jaipur" value="Delhi Public School, Jaipur" required />
+      </div>
+
+      <div class="sb-colors">
+        <div class="sb-field">
+          <label for="sbPrimary">Primary Color</label>
+          <input type="color" id="sbPrimary" value="#14532D" />
+        </div>
+        <div class="sb-field">
+          <label for="sbAccent">Accent Color</label>
+          <input type="color" id="sbAccent" value="#B45309" />
+        </div>
+      </div>
+
+      <div class="sb-field">
+        <label for="sbFramework">Activity Framework</label>
+        <select id="sbFramework">
+          <option value="SEWA">CBSE SEWA</option>
+          <option value="SUPW">ICSE SUPW</option>
+          <option value="CAS">IB CAS</option>
+        </select>
+      </div>
+
+      <button type="submit" class="sb-submit" id="sbLaunchBtn" data-aw-magnetic>Launch Live Branded Preview &rarr;</button>
+    </form>
+  </main>
+
+  <script src="/js/awwwards-engine.js"></script>
+  <script>
+    document.getElementById('sandboxForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('sbSchoolName').value.trim();
+      const primary = document.getElementById('sbPrimary').value;
+      const accent = document.getElementById('sbAccent').value;
+      const fw = document.getElementById('sbFramework').value;
+      const qs = new URLSearchParams({
+        previewName: name,
+        previewPrimary: primary,
+        previewAccent: accent,
+        previewFramework: fw
+      });
+      window.location.href = '/explore.html?' + qs.toString();
+    });
+  </script>
+</body>
+</html>

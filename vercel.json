@@ -1,16 +1,18 @@
 {
   "version": 2,
-  "functions": {
-    "api/index.js": {
-      "includeFiles": "backend/data/**"
-    }
-  },
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     { "source": "/portal", "destination": "/backend/portal/mentor.html" },
     { "source": "/portal/", "destination": "/backend/portal/mentor.html" },
     { "source": "/portal/(.*)", "destination": "/backend/portal/$1" },
     { "source": "/admin", "destination": "/backend/portal/admin.html" },
-    { "source": "/login", "destination": "/backend/portal/mentor.html" }
+    { "source": "/login", "destination": "/backend/portal/mentor.html" },
+    { "source": "/teded/teded.html", "destination": "/club.html?club=teded" },
+    { "source": "/robotics/robotics.html", "destination": "/club.html?club=robotics" },
+    { "source": "/cookery/cookery.html", "destination": "/club.html?club=cookery" },
+    { "source": "/drama/drama.html", "destination": "/club.html?club=theatre" },
+    { "source": "/eco/eco.html", "destination": "/club.html?club=eco" },
+    { "source": "/technogrades/technogrades.html", "destination": "/club.html?club=technocrates" },
+    { "source": "/literary/literary.html", "destination": "/club.html?club=literary" }
   ]
 }

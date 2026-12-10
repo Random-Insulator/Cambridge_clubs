@@ -4,6 +4,7 @@
   "description": "Cambridge Clubs backend Node Server Deploy",
   "scripts": {
     "start": "cd backend && npm install --force && node server.js",
+    "db:migrate": "node backend/migrate.js",
     "test:smoke": "playwright test",
     "load:test": "npx artillery run load_test.yml",
     "load:test:prod": "npx artillery run --target https://your-app.onrender.com load_test.yml"
@@ -16,8 +17,6 @@
     "@playwright/test": "^1.65.2"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.82.0",
-    "@google/generative-ai": "^0.24.1",
     "@neondatabase/serverless": "^1.2.2",
     "bcryptjs": "^2.4.3",
     "cloudinary": "^1.41.3",
@@ -28,6 +27,7 @@
     "groq-sdk": "^1.1.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
+    "pg": "^8.23.1",
     "uuid": "^9.0.1"
   }
 }

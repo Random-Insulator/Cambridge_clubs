@@ -5,98 +5,192 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="description" content="Explore seven student-led societies at Cambridge Court World School: TED-Ed, Robotics, Cookery, Theatre, Eco, Science, and Literary." />
+  <link rel="canonical" href="/explore.html" />
+  <meta property="og:title" content="CCWS Clubs — Cambridge Court World School" />
+  <meta property="og:description" content="Seven student-led societies shaped by robotics, stagecraft, rhetoric, culinary work, ecology, science, and world literature." />
+  <meta property="og:image" content="/images/robotics_act1.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title>CambridgeClubs — Cambridge Court World School</title>
-  <link rel="stylesheet" href="style.css?v=5" />
-  <link rel="stylesheet" href="ccws-theme.css" />
   <link rel="stylesheet" href="parabolic-motion.css" />
-
-  <link rel="icon" href="images/favicon.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="explore-scrolly.css" />
+  <link rel="icon" href="images/favicon.jpg" type="image/jpeg" />
 </head>
 
-<body>
+<body class="ex-light-page">
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- ─── NAV ─────────────────────────────────────── -->
-  <nav>
-    <a href="explore.html" class="nav-logo">
+  <!-- ─── MINIMAL TOP BAR (3 BARS TOP-LEFT + CLEAN WORDMARK ON SCROLL) ── -->
+  <header class="ex-topbar" id="exTopBar">
+    <button type="button" class="ex-menu-btn" id="exMenuBtn" aria-label="Open Clubs Menu" aria-expanded="false" aria-controls="exIndexOverlay">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a href="explore.html" class="ex-topbar-brand">
       CCWS <span class="cool-clubs">Clubs</span>
     </a>
-    <div class="nav-links">
-      <a class="active" href="explore.html">Home</a>
-      <div class="nav-divider"></div>
-      <a href="teded/teded.html">TedEd</a>
-      <a href="robotics/robotics.html">Robotics</a>
-      <a href="cookery/cookery.html">Cookery</a>
-      <a href="drama/drama.html">Theatre</a>
-      <a href="eco/eco.html">Eco</a>
-      <a href="technogrades/technogrades.html">Science</a>
-      <a href="literary/literary.html">Literary</a>
-    </div>
-    <button class="nav-chat-btn" title="Find my club">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-    </button>
-  </nav>
 
-  <!-- ─── HERO ─────────────────────────────────────── -->
-  <section class="hero-bands">
-    <div class="hero-band band-1">
-      <div class="band-content presents-wrapper">
-        <div class="school-name">Cambridge Court World School</div>
-        <div class="presents">presents</div>
+    <button type="button" class="nav-chat-btn" id="exTopAiBtn" title="Find my club with AI" aria-label="Find my club with AI">
+      <span>Club AI</span>
+    </button>
+  </header>
+
+  <!-- ─── PARABOLIC FULLSCREEN SPLIT INDEX MENU ───────────────────────── -->
+  <aside class="ex-index-overlay" id="exIndexOverlay" aria-hidden="true" aria-label="Clubs Navigation Index">
+    <div class="ex-index-crest" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 C320,24 620,16 720,80 C820,144 1120,136 1440,12 L1440,160 L0,160 Z" />
+      </svg>
+    </div>
+
+    <div class="ex-index-body">
+      <div class="ex-index-head">
+        <div class="ex-index-mark">
+          <strong>CAMBRIDGE COURT WORLD SCHOOL</strong>
+          <span>Societies Index</span>
+        </div>
+        <button type="button" class="ex-index-close" id="exIndexCloseBtn">Close &times;</button>
+      </div>
+
+      <div class="ex-menu-grid">
+        <ol class="ex-menu-list" id="adriIndexList"></ol>
+
+        <div class="ex-menu-preview" id="exMenuPreview">
+          <div class="ex-menu-preview-photo">
+            <img id="exMenuPreviewImg" src="images/teded.jpg" alt="Club preview">
+          </div>
+          <h3 class="ex-menu-preview-title" id="exMenuPreviewTitle">TED-Ed Club</h3>
+          <p class="ex-menu-preview-desc" id="exMenuPreviewDesc">Student-led TEDx talks on bold ideas worth spreading.</p>
+          <a href="teded/teded.html" class="ex-menu-preview-cta" id="exMenuPreviewLink">Visit Club &rarr;</a>
+        </div>
+      </div>
+
+      <div class="ex-index-foot">
+        <div class="ex-index-foot-links">
+          <a href="start.html">Gateway</a>
+          <a href="student.html">Student Portal</a>
+          <a href="portal/mentor.html">Mentor Portal</a>
+        </div>
+        <button type="button" class="ex-menu-ai-pill" id="exMenuAiTrigger">Ask AI to Match Me &rarr;</button>
       </div>
     </div>
-    <div class="hero-band band-2">
-      <div class="band-content"><span class="ccws-logo">CCWS <span class="cool-clubs">Clubs</span></span></div>
+
+    <div class="ex-index-trough" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,16 C1120,140 820,144 720,80 C620,16 320,24 0,148 Z" />
+      </svg>
     </div>
-    <div class="hero-band band-3">
-      <div class="band-content">Where Passion, Meets Purpose</div>
-    </div>
-    <div class="hero-band band-4" data-para-waves="band" data-para-size="compact">
-      <div class="band-content">
-        <button class="hero-cta">
-          Find your club with artificial intelligence
-        </button>
+  </aside>
+
+  <main id="main-content">
+  <!-- ─── 4-ACT SCROLLYTELLING HERO (OBJECT X -> CCWS -> OBJECT Y -> MANIFESTO) ─ -->
+  <section class="ex-hero-track" id="exHeroTrack" aria-label="CambridgeClubs interactive showcase">
+    <div class="ex-hero-sticky">
+      <canvas id="exStageCanvas" aria-hidden="true"></canvas>
+
+      <div class="ex-hero-hud">
+        <!-- Act 1: ONLY "Cambridge Court World School presents" + Object X -->
+        <div class="ex-act ex-act-1" id="exAct1">
+          <div class="ex-presents-school">Cambridge Court World School</div>
+          <div class="ex-presents-verb">presents</div>
+        </div>
+
+        <!-- Act 2: Object X morphs into sweeping parabolic ribbons + CCWS Clubs -->
+        <div class="ex-act ex-act-2" id="exAct2">
+          <div class="ex-ccws-display">
+            CCWS
+            <span class="ex-clubs-script">Clubs</span>
+          </div>
+        </div>
+
+        <!-- Act 3: Morphs into Object Y + Where Passion Meets Purpose -->
+        <div class="ex-act ex-act-3" id="exAct3">
+          <h1 class="ex-purpose-title">
+            Where Passion <span>Meets Purpose</span>
+          </h1>
+        </div>
+
+        <!-- Act 4: Clean Kinetic Highlight Sequence (replaces cramped paragraph) -->
+        <div class="ex-act ex-act-4" id="exAct4">
+          <div class="ex-kinetic-headline" id="exKineticHeadline">
+            Seven Societies.<br><span>Built by Students.</span>
+          </div>
+          <div class="ex-kinetic-words" id="exKineticWords" aria-label="Club focus areas">
+            <span>Robotics</span>
+            <span>Stagecraft</span>
+            <span>Rhetoric</span>
+            <span>Culinary</span>
+            <span>Ecology</span>
+            <span>Science</span>
+            <span>Literature</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-act-rail" aria-label="Story steps">
+        <button type="button" class="ex-act-dot is-active" data-act="0" aria-label="Presents"></button>
+        <button type="button" class="ex-act-dot" data-act="1" aria-label="CCWS Clubs"></button>
+        <button type="button" class="ex-act-dot" data-act="2" aria-label="Where Passion Meets Purpose"></button>
+        <button type="button" class="ex-act-dot" data-act="3" aria-label="Seven Societies"></button>
+        <button type="button" class="ex-act-dot" data-act="4" aria-label="Club Deck"></button>
+      </div>
+
+      <div class="ex-scroll-cue" id="exScrollCue" aria-hidden="true">
+        <span class="cue-line"></span>
+        <span>Scroll to unfold</span>
+        <span class="cue-line"></span>
       </div>
     </div>
   </section>
 
-  <!-- ─── CLUBS FILTER & LIST ──────────────────────── -->
-  <div class="explore-toolbar" id="exploreToolbar">
-    <div class="explore-filter-pills" id="exploreFilters">
-      <button class="explore-filter-btn is-active" data-filter="all">All Clubs</button>
-      <button class="explore-filter-btn" data-filter="stem">STEM &amp; Tech</button>
-      <button class="explore-filter-btn" data-filter="arts">Speaking &amp; Arts</button>
-      <button class="explore-filter-btn" data-filter="life">Culinary &amp; Eco</button>
+  <!-- ─── CONTINUOUS PARABOLIC SPINNING DECK & POST-SPIN AI INVITE ─────── -->
+  <section class="ex-deck-section" id="exDeckSection" aria-label="Spinning clubs card deck">
+    <div class="ex-deck-sticky">
+      <!-- Continuous Parabolic Wave Backdrop SVG linking hero straight through the clubs -->
+      <svg class="ex-deck-para-bg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+        <path class="para-wave-1" d="M0,190 C360,40 720,330 1080,140 C1260,50 1380,120 1440,100 L1440,420 L0,420 Z"></path>
+        <path class="para-wave-2" d="M0,260 C380,130 760,360 1120,210 C1290,140 1385,200 1440,185 L1440,420 L0,420 Z"></path>
+        <path class="para-wave-3" d="M0,330 C420,240 840,390 1200,285 C1340,245 1400,295 1440,288 L1440,420 L0,420 Z"></path>
+      </svg>
+
+      <div class="ex-deck-header" id="exDeckHeader">
+        <h2 class="ex-deck-heading">Clubs that <span>stack the deck</span> in your favor</h2>
+      </div>
+
+      <div class="ex-deck-stage">
+        <div class="clubs-list ex-deck-arena" id="clubsList"></div>
+      </div>
+
+      <!-- Post-Spin AI Invitation (emerges smoothly once the deck completes its spins) -->
+      <div class="ex-ai-outro" id="exAiOutro">
+        <h3 class="ex-ai-outro-title">Still not sure which deck fits you?</h3>
+        <p class="ex-ai-outro-sub">Answer 3 quick questions and let our AI match you to the right club in 20 seconds.</p>
+        <div class="ex-ai-outro-actions">
+          <button type="button" class="hero-cta ex-ai-cta-btn">
+            Find my club with AI &rarr;
+          </button>
+          <button type="button" class="ex-ai-spin-again" id="exRespinBtn">
+            Keep browsing clubs &uarr;
+          </button>
+        </div>
+      </div>
     </div>
-    <input type="search" class="explore-search-input" id="clubSearchInput" placeholder="Search clubs or interests..." aria-label="Search clubs">
-  </div>
-  <div class="clubs-list" id="clubsList"></div>
+  </section>
+  </main>
 
-  <!-- ─── CHATBOT FAB ──────────────────────────────── -->
-  <button class="chat-fab">
-    <div class="chat-fab-label">Chat with Club Buddy</div>
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="11" width="18" height="10" rx="2" />
-      <circle cx="12" cy="5" r="2" />
-      <path d="M12 7v4" />
-      <line x1="8" y1="16" x2="8" y2="16" />
-      <line x1="16" y1="16" x2="16" y2="16" />
-    </svg>
-  </button>
-
-  <!-- ─── CHATBOT PANEL ────────────────────────────── -->
+  <!-- ─── CHATBOT PANEL (LAUNCHED FROM AI INVITE / TOP-RIGHT / MENU) ── -->
   <div class="chat-panel" id="chatPanel">
-    <img src="images/giti.png" class="giti-mascot-img" alt="Club Buddy">
     <div class="chat-header">
       <div class="chat-header-info">
-        <div class="chat-header-title">Club Buddy</div>
-        <div class="chat-header-status">Club Finder AI</div>
+        <div class="chat-header-title">Club Finder AI</div>
+        <div class="chat-header-status">3-step smart match</div>
       </div>
-      <button class="chat-close" id="chatClose">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -110,8 +204,8 @@
     </div>
     <div class="chat-messages" id="chatMessages">
       <div class="msg bot">
-        <div style="font-size:11px; color:#8b1d2c; margin-bottom:4px; font-weight:700;">Club Buddy</div>
-        Hi! I'm Club Buddy. Tell me what you're passionate about, or pick a starter topic below:
+        <div style="font-size:11px; color:#8b1d2c; margin-bottom:4px; font-weight:700;">Club Finder</div>
+        Tell me what kind of things you enjoy doing, or pick a starter below:
         <div class="chat-starter-chips">
           <button type="button" class="chat-chip-btn" data-chip="I enjoy coding, electronics, or science experiments">Robotics &amp; Science</button>
           <button type="button" class="chat-chip-btn" data-chip="I want to improve speaking, writing, or acting">Speaking, Drama &amp; Writing</button>
@@ -120,10 +214,9 @@
       </div>
     </div>
     <div class="chat-input-area">
-      <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
-      <button id="chatSend">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round">
+      <input type="text" id="chatInput" placeholder="Type your interests..." autocomplete="off">
+      <button type="button" id="chatSend" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
         </svg>
@@ -131,16 +224,9 @@
     </div>
   </div>
 
-  <!-- ─── FOOTER ──────────────────────────────────── -->
-  <footer
-    style="text-align:center;padding:2rem 1rem 1.5rem;color:#000000;font-size:0.8rem;font-family:'DM Sans',sans-serif;letter-spacing:0.3px;">
-    Presented By CCWS Clubs
-  </footer>
-
-  <script src="nav-previews.js"></script>
+  <script src="explore-scrolly.js"></script>
   <script src="main.js"></script>
   <script src="page-transitions.js"></script>
-  <!-- perf monitoring -->
   <script src="perf.js"></script>
 </body>
 

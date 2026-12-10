@@ -689,6 +689,10 @@
 
   // ── IN-APP CLUB JOIN APPLICATION MODAL ──────────────────────────────
   function resolveSubpageClubMeta() {
+    if (window.__ccClubMeta && window.__ccClubMeta.clubId) {
+      return window.__ccClubMeta;
+    }
+    const qsClub = (new URLSearchParams(window.location.search).get('club') || '').trim().toLowerCase();
     const p = (window.location.pathname || '').toLowerCase();
     const map = [
       { key: 'teded', clubId: 'teded', name: 'TED-Ed Club' },
@@ -701,36 +705,13 @@
       { key: 'technocrates', clubId: 'technocrates', name: 'Technocrates Club' },
       { key: 'literary', clubId: 'literary', name: 'Literary Club' }
     ];
+    if (qsClub) {
+      return map.find(item => item.clubId === qsClub || item.key === qsClub) || { clubId: qsClub, name: `${qsClub.charAt(0).toUpperCase() + qsClub.slice(1)} Club` };
+    }
     return map.find(item => p.includes(item.key)) || null;
   }
 
   function ensureJoinModalDom() {
-    if (!document.getElementById('ccJoinModalStyles')) {
-      const style = document.createElement('style');
-      style.id = 'ccJoinModalStyles';
-      style.textContent = `
-        .cc-join-backdrop{position:fixed;inset:0;background:rgba(15,23,42,0.58);backdrop-filter:blur(6px);z-index:4200;display:none;align-items:center;justify-content:center;padding:16px;}
-        .cc-join-backdrop.is-open{display:flex;}
-        .cc-join-card{width:100%;max-width:470px;background:#fff;border-radius:18px;border:1px solid #E2E8F0;box-shadow:0 26px 65px rgba(15,23,42,0.28);overflow:hidden;font-family:'Plus Jakarta Sans','Inter',-apple-system,sans-serif;color:#0F172A;}
-        .cc-join-head{padding:18px 22px;background:linear-gradient(135deg,#1B2A3A 0%,#8B1D2C 100%);color:#fff;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;}
-        .cc-join-title{margin:0;font-family:'Playfair Display',Georgia,serif;font-size:1.25rem;font-weight:700;}
-        .cc-join-close{border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.14);color:#fff;width:30px;height:30px;border-radius:8px;font-size:1.1rem;cursor:pointer;}
-        .cc-join-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;}
-        .cc-join-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-        @media(max-width:520px){.cc-join-row{grid-template-columns:1fr;}}
-        .cc-join-field label{display:block;font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#475569;margin-bottom:5px;}
-        .cc-join-field input,.cc-join-field textarea{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid #CBD5E1;border-radius:10px;font-family:inherit;font-size:0.88rem;color:#0F172A;background:#fff;}
-        .cc-join-field input:focus,.cc-join-field textarea:focus{outline:none;border-color:#1B2A3A;box-shadow:0 0 0 3px rgba(27,42,58,0.12);}
-        .cc-join-submit{padding:11px 16px;border-radius:10px;border:none;background:#8B1D2C;color:#fff;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;}
-        .cc-join-submit:hover{background:#741623;}
-        .cc-join-submit:disabled{opacity:0.6;cursor:wait;}
-        .cc-join-status{padding:9px 12px;border-radius:10px;font-size:0.84rem;font-weight:600;display:none;}
-        .cc-join-status.is-error{display:block;background:#FEE2E2;color:#991B1B;}
-        .cc-join-status.is-ok{display:block;background:#DCFCE7;color:#166534;}
-      `;
-      document.head.appendChild(style);
-    }
-
     let backdrop = document.getElementById('ccJoinModalBackdrop');
     if (backdrop) return backdrop;
 
@@ -738,63 +719,108 @@
     backdrop.id = 'ccJoinModalBackdrop';
     backdrop.className = 'cc-join-backdrop';
     backdrop.innerHTML = `
-      <div class="cc-join-card" onclick="event.stopPropagation()">
-        <div class="cc-join-head">
-          <div>
-            <h3 class="cc-join-title" id="ccJoinModalTitle">Apply to Join Club</h3>
-            <p style="margin:4px 0 0;font-size:0.8rem;opacity:0.88;" id="ccJoinModalSub">Submit your membership application or claim credentials after mentor approval.</p>
+      <div class="cc-join-card" role="dialog" aria-modal="true" aria-labelledby="ccJoinModalTitle" onclick="event.stopPropagation()">
+        <div class="cc-join-aside">
+          <div class="cc-join-aside-top">
+            <div class="cc-join-brand-mark">CCWS <span>Clubs</span></div>
+            <h3 class="cc-join-title" id="ccJoinModalTitle">Apply to <em>Join.</em></h3>
+            <p class="cc-join-sub" id="ccJoinModalSub">Send your membership request to the faculty mentor, or check approval using your claim code.</p>
           </div>
-          <button type="button" class="cc-join-close" id="ccJoinModalClose" aria-label="Close modal">&times;</button>
+
+          <div class="cc-join-mode-switch" role="tablist" aria-label="Application mode">
+            <button type="button" class="cc-join-mode-btn is-active" id="ccJoinTabApply" role="tab" aria-selected="true">
+              <span>Apply to club</span>
+              <span class="cc-join-mode-dot" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="cc-join-mode-btn" id="ccJoinTabClaim" role="tab" aria-selected="false">
+              <span>Check status &amp; claim</span>
+              <span class="cc-join-mode-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="cc-join-aside-waves" aria-hidden="true">
+            <svg viewBox="0 0 420 140" preserveAspectRatio="none" fill="none">
+              <path d="M-20 98 Q 105 32, 210 82 T 440 58" stroke="rgba(15,28,41,0.12)" stroke-width="1.4" />
+              <path d="M-20 116 Q 115 62, 225 104 T 440 84" stroke="rgba(139,29,44,0.22)" stroke-width="1.6" />
+              <path d="M-20 132 Q 130 92, 240 122 T 440 108" stroke="rgba(184,140,40,0.26)" stroke-width="1.4" />
+            </svg>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;padding:12px 22px 0;border-bottom:1px solid #E2E8F0;background:#F8FAFC;">
-          <button type="button" id="ccJoinTabApply" style="flex:1;padding:8px 10px;border:none;border-bottom:2.5px solid #8B1D2C;background:transparent;font-family:inherit;font-size:0.82rem;font-weight:700;color:#1B2A3A;cursor:pointer;">Apply Now</button>
-          <button type="button" id="ccJoinTabClaim" style="flex:1;padding:8px 10px;border:none;border-bottom:2.5px solid transparent;background:transparent;font-family:inherit;font-size:0.82rem;font-weight:700;color:#64748B;cursor:pointer;">Check Status &amp; Claim</button>
+
+        <div class="cc-join-main">
+          <div class="cc-join-main-head">
+            <h4 class="cc-join-panel-heading" id="ccJoinPanelHeading">Membership application</h4>
+            <button type="button" class="cc-join-close" id="ccJoinModalClose" aria-label="Close modal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <form class="cc-join-body" id="ccJoinModalForm">
+            <div id="ccJoinStatus" class="cc-join-status" role="status"></div>
+            <div class="cc-join-row">
+              <div class="cc-join-field">
+                <label for="ccJoinEnrollment">Enrollment number <span class="cc-join-req" aria-hidden="true">*</span></label>
+                <input type="text" id="ccJoinEnrollment" placeholder="e.g. CCWS2026-104" required />
+              </div>
+              <div class="cc-join-field">
+                <label for="ccJoinGrade">Grade &amp; section</label>
+                <input type="text" id="ccJoinGrade" placeholder="e.g. 9B" />
+              </div>
+            </div>
+            <div class="cc-join-row">
+              <div class="cc-join-field">
+                <label for="ccJoinName">Full name <span class="cc-join-req" aria-hidden="true">*</span></label>
+                <input type="text" id="ccJoinName" placeholder="Your full name" required />
+              </div>
+              <div class="cc-join-field">
+                <label for="ccJoinEmail">School email</label>
+                <input type="email" id="ccJoinEmail" placeholder="student@ccws.edu" />
+              </div>
+            </div>
+            <div class="cc-join-field">
+              <label for="ccJoinNote">Why do you want to join?</label>
+              <textarea id="ccJoinNote" rows="3" placeholder="Share your interests, skills, or what draws you to this society..."></textarea>
+            </div>
+            <div class="cc-join-actions">
+              <button type="submit" class="cc-join-submit" id="ccJoinSubmitBtn">
+                <span>Submit application</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+              <div id="ccJoinFallbackWrap" class="cc-join-fallback">
+                Prefer the external form? <a id="ccJoinFallbackLink" href="#" target="_blank" rel="noopener noreferrer">Open Google Form</a>
+              </div>
+            </div>
+          </form>
+
+          <form class="cc-join-body" id="ccClaimModalForm" style="display:none;">
+            <div id="ccClaimStatus" class="cc-join-status" role="status"></div>
+            <div class="cc-join-row">
+              <div class="cc-join-field">
+                <label for="ccClaimEnrollment">Enrollment number <span class="cc-join-req" aria-hidden="true">*</span></label>
+                <input type="text" id="ccClaimEnrollment" placeholder="e.g. CCWS2026-104" required />
+              </div>
+              <div class="cc-join-field">
+                <label for="ccClaimCodeInput">Claim code <span class="cc-join-req" aria-hidden="true">*</span></label>
+                <input type="text" id="ccClaimCodeInput" placeholder="e.g. A7K2Q9" required />
+              </div>
+            </div>
+            <div class="cc-join-actions">
+              <button type="submit" class="cc-join-submit" id="ccClaimSubmitBtn">
+                <span>Check application status</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
         </div>
-        <form class="cc-join-body" id="ccJoinModalForm">
-          <div id="ccJoinStatus" class="cc-join-status"></div>
-          <div class="cc-join-row">
-            <div class="cc-join-field">
-              <label for="ccJoinEnrollment">Enrollment No. *</label>
-              <input type="text" id="ccJoinEnrollment" placeholder="e.g. CCWS2026-104" required />
-            </div>
-            <div class="cc-join-field">
-              <label for="ccJoinGrade">Grade &amp; Section</label>
-              <input type="text" id="ccJoinGrade" placeholder="e.g. 9B" />
-            </div>
-          </div>
-          <div class="cc-join-row">
-            <div class="cc-join-field">
-              <label for="ccJoinName">Full Name *</label>
-              <input type="text" id="ccJoinName" placeholder="Your full name" required />
-            </div>
-            <div class="cc-join-field">
-              <label for="ccJoinEmail">School Email</label>
-              <input type="email" id="ccJoinEmail" placeholder="name@cambridge..." />
-            </div>
-          </div>
-          <div class="cc-join-field">
-            <label for="ccJoinNote">Why do you want to join?</label>
-            <textarea id="ccJoinNote" rows="3" placeholder="Tell the mentor about your interests or experience..."></textarea>
-          </div>
-          <button type="submit" class="cc-join-submit" id="ccJoinSubmitBtn">Submit Application</button>
-          <div id="ccJoinFallbackWrap" style="text-align:center;font-size:0.75rem;color:#64748B;display:none;">
-            Prefer the external form? <a id="ccJoinFallbackLink" href="#" target="_blank" rel="noopener noreferrer" style="color:#1B2A3A;font-weight:700;">Open Google Form</a>
-          </div>
-        </form>
-        <form class="cc-join-body" id="ccClaimModalForm" style="display:none;">
-          <div id="ccClaimStatus" class="cc-join-status"></div>
-          <div class="cc-join-row">
-            <div class="cc-join-field">
-              <label for="ccClaimEnrollment">Enrollment No. *</label>
-              <input type="text" id="ccClaimEnrollment" placeholder="e.g. CCWS2026-104" required />
-            </div>
-            <div class="cc-join-field">
-              <label for="ccClaimCodeInput">Claim Code *</label>
-              <input type="text" id="ccClaimCodeInput" placeholder="6-char code" style="text-transform:uppercase;letter-spacing:0.08em;" required />
-            </div>
-          </div>
-          <button type="submit" class="cc-join-submit" id="ccClaimSubmitBtn">Check Application Status</button>
-        </form>
       </div>
     `;
     document.body.appendChild(backdrop);
@@ -810,12 +836,16 @@
       const isClaim = mode === 'claim';
       const tabApply = backdrop.querySelector('#ccJoinTabApply');
       const tabClaim = backdrop.querySelector('#ccJoinTabClaim');
+      const panelHeading = backdrop.querySelector('#ccJoinPanelHeading');
       backdrop.querySelector('#ccJoinModalForm').style.display = isClaim ? 'none' : 'flex';
       backdrop.querySelector('#ccClaimModalForm').style.display = isClaim ? 'flex' : 'none';
-      tabApply.style.borderBottomColor = isClaim ? 'transparent' : '#8B1D2C';
-      tabApply.style.color = isClaim ? '#64748B' : '#1B2A3A';
-      tabClaim.style.borderBottomColor = isClaim ? '#8B1D2C' : 'transparent';
-      tabClaim.style.color = isClaim ? '#1B2A3A' : '#64748B';
+      tabApply.classList.toggle('is-active', !isClaim);
+      tabClaim.classList.toggle('is-active', isClaim);
+      tabApply.setAttribute('aria-selected', String(!isClaim));
+      tabClaim.setAttribute('aria-selected', String(isClaim));
+      if (panelHeading) {
+        panelHeading.textContent = isClaim ? 'Check status & claim credentials' : 'Membership application';
+      }
     };
     backdrop.querySelector('#ccJoinTabApply').addEventListener('click', () => switchJoinMode('apply'));
     backdrop.querySelector('#ccJoinTabClaim').addEventListener('click', () => switchJoinMode('claim'));
@@ -867,7 +897,7 @@
         statusEl.textContent = err.message || 'Submission failed.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Submit Application';
+        btn.innerHTML = `<span>Submit application</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
       }
     });
 
@@ -907,8 +937,8 @@
           statusEl.appendChild(p);
           const link = document.createElement('a');
           link.href = `${rootBase}student.html?club=${encodeURIComponent(clubId)}`;
-          link.textContent = 'Go to Student Portal →';
-          link.style.cssText = 'display:inline-block;margin-top:8px;color:#1B2A3A;font-weight:800;text-decoration:underline;';
+          link.textContent = 'Go to Student Portal ->';
+          link.style.cssText = 'display:inline-block;margin-top:8px;color:#0f1c29;font-weight:800;text-decoration:underline;';
           statusEl.appendChild(link);
         }
       } catch (err) {
@@ -916,7 +946,7 @@
         statusEl.textContent = err.message || 'Could not check status.';
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Check Application Status';
+        btn.innerHTML = `<span>Check application status</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
       }
     });
 
@@ -926,7 +956,22 @@
   window.ccwsOpenJoinModal = function (clubId, clubName, fallbackFormUrl) {
     const backdrop = ensureJoinModalDom();
     backdrop.dataset.clubId = (clubId || '').toLowerCase();
-    backdrop.querySelector('#ccJoinModalTitle').textContent = clubName ? `Join ${clubName}` : 'Apply to Join Club';
+    const titleEl = backdrop.querySelector('#ccJoinModalTitle');
+    if (titleEl) {
+      titleEl.innerHTML = '';
+      if (clubName) {
+        const cleanName = String(clubName).replace(/\s+Club$/i, '').trim();
+        titleEl.appendChild(document.createTextNode('Join '));
+        const em = document.createElement('em');
+        em.textContent = `${cleanName}.`;
+        titleEl.appendChild(em);
+      } else {
+        titleEl.appendChild(document.createTextNode('Apply to '));
+        const em = document.createElement('em');
+        em.textContent = 'Join.';
+        titleEl.appendChild(em);
+      }
+    }
     if (backdrop._switchJoinMode) backdrop._switchJoinMode('apply');
     const statusEl = backdrop.querySelector('#ccJoinStatus');
     statusEl.className = 'cc-join-status';
@@ -944,17 +989,22 @@
       fbWrap.style.display = 'none';
     }
     backdrop.classList.add('is-open');
+    requestAnimationFrame(() => {
+      const firstInput = backdrop.querySelector('#ccJoinEnrollment');
+      if (firstInput && window.innerWidth >= 740) firstInput.focus({ preventScroll: true });
+    });
   };
 
   function initJoinApplicationInterceptor() {
     document.addEventListener('click', e => {
-      const formAnchor = e.target.closest('a[href*="docs.google.com/forms"]');
+      const formAnchor = e.target.closest('a[href*="docs.google.com/forms"], .v2-join-btn');
       if (!formAnchor) return;
       const meta = resolveSubpageClubMeta();
       if (!meta) return;
       e.preventDefault();
       e.stopPropagation();
-      window.ccwsOpenJoinModal(meta.clubId, meta.name, formAnchor.getAttribute('href') || '');
+      const href = formAnchor.getAttribute('href') || '';
+      window.ccwsOpenJoinModal(meta.clubId, meta.name, href.includes('docs.google.com') ? href : '');
     }, true);
   }
 

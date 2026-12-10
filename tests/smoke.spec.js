@@ -27,8 +27,25 @@ test.describe('CambridgeClubs Critical Paths Smoke Suite', () => {
     );
 
     const pageErrors = [];
+    const localConsoleErrors = [];
+    const failedLocalRequests = [];
     const trackErrors = (page, label) => {
       page.on('pageerror', err => pageErrors.push(`${label} pageerror: ${err.message}`));
+      page.on('console', msg => {
+        if (msg.type() === 'error') {
+          const text = msg.text();
+          // External CDN/fonts fail TLS inside offline sandbox; log any genuine local/JS runtime console error
+          if (!text.includes('ERR_CERT_AUTHORITY_INVALID') && !text.includes('Failed to load resource: the server responded with a status of 404')) {
+            localConsoleErrors.push(`${label} console.error: ${text}`);
+          }
+        }
+      });
+      page.on('response', res => {
+        const u = res.url();
+        if (u.startsWith('http://127.0.0.1') && res.status() >= 400) {
+          failedLocalRequests.push(`${label} ${res.status()} ${u}`);
+        }
+      });
     };
 
     // ── 1. Public Join Application on /robotics/robotics.html ──────────────
@@ -124,11 +141,12 @@ test.describe('CambridgeClubs Critical Paths Smoke Suite', () => {
     await expect(studentPage.locator('#sChatSafetyNotice')).toBeVisible();
     await expect(studentPage.locator('#sChatSafetyNotice')).toContainText('reviewed by club mentors for student safety');
 
-    // Mentor creates attendance session with 4-digit check-in code
+    // Mentor creates attendance session (defaults to phone-ban roll call, can opt-in to 4-digit code)
     await mentorPage.click('#dashTabCalendar');
     await mentorPage.click('#openCreateAttDrawerBtn');
     await mentorPage.fill('#attTitleInput', 'Smoke Test Roll Call');
-    await expect(mentorPage.locator('#attGenCodeCheck')).toBeChecked();
+    await expect(mentorPage.locator('#attGenCodeCheck')).not.toBeChecked();
+    await mentorPage.locator('#attGenCodeCheck').check();
     await mentorPage.click('#createAttForm button[type="submit"]');
 
     const attList = mentorPage.locator('#mentorAttendanceList');
@@ -169,7 +187,7 @@ test.describe('CambridgeClubs Critical Paths Smoke Suite', () => {
     await expect(mentorPage.locator('#actList')).toContainText('Smoke Rover Test');
     await expect(mentorPage.locator('#actList')).toContainText('Pending Approval');
 
-    // Admin logs in and approves uploaded activity
+    // Admin logs in and approves uploaded activity, plus tests all 4 admin tabs & high-contrast toggle
     const adminCtx = await browser.newContext();
     await adminCtx.addInitScript(({ t }) => {
       localStorage.setItem('cc_admin_token', t);
@@ -178,11 +196,36 @@ test.describe('CambridgeClubs Critical Paths Smoke Suite', () => {
     trackErrors(adminPage, 'admin');
 
     await adminPage.goto('/admin', { waitUntil: 'load' });
+    // Verify legacy warm ivory (#FFFDFB / rgb(255, 253, 251)) was removed from login right panel too
+    const rightPanelBg = await adminPage.locator('.right-panel').evaluate(el => getComputedStyle(el).backgroundColor);
+    expect(rightPanelBg).not.toBe('rgb(255, 253, 251)');
+
+    // Test high-contrast toggle persistence
+    await adminPage.click('#contrastToggleBtn');
+    await expect(adminPage.locator('html')).toHaveAttribute('data-high-contrast', 'true');
+    await adminPage.click('#contrastToggleBtn');
+    await expect(adminPage.locator('html')).toHaveAttribute('data-high-contrast', 'false');
+
     const pendingCard = adminPage.locator('#pendingList .pending-card', { hasText: 'Smoke Rover Test' });
     await expect(pendingCard).toBeVisible();
     await pendingCard.locator('button.approve-btn').click();
-
     await expect(pendingCard).toHaveCount(0);
+
+    // Check remaining admin tabs: All Uploads, Analytics & Overview, Clubs Manager
+    await adminPage.click('#tabAll');
+    await expect(adminPage.locator('#pendingList')).toContainText('Smoke Rover Test');
+
+    await adminPage.click('#tabAnalytics');
+    await expect(adminPage.locator('#analyticsTableBody')).toContainText('Robotics');
+
+    await adminPage.click('#tabClubs');
+    await expect(adminPage.locator('#clubsGrid')).toContainText('Robotics');
+
+    // Also test Mentor Chat tab + polling + sending a message cleanly
+    await mentorPage.click('#dashTabMessages');
+    await mentorPage.fill('#msgComposerInput', 'Smoke check message from modular ES dashboard');
+    await mentorPage.click('#mentorSendBtn');
+    await expect(mentorPage.locator('#inboxFeed')).toContainText('Smoke check message from modular ES dashboard');
 
     // Confirm public Robotics activities API now includes approved Smoke Rover Test
     const pubActRes = await request.get('/api/activities/robotics');
@@ -193,6 +236,8 @@ test.describe('CambridgeClubs Critical Paths Smoke Suite', () => {
     expect(matchedAct.approved).toBe(true);
 
     expect(pageErrors).toEqual([]);
+    expect(localConsoleErrors).toEqual([]);
+    expect(failedLocalRequests).toEqual([]);
 
     await studentCtx.close();
     await mentorCtx.close();

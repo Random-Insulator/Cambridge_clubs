@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1b2a3a" />
+  <title>Offline — CambridgeClubs</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "DM Sans", sans-serif;
+      background: linear-gradient(145deg, #0f1c29 0%, #1b2a3a 60%, #25394e 100%);
+      color: #ffffff;
+    }
+    .offline-card {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 18px;
+      padding: 32px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .offline-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      color: #ebd075;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.65rem; }
+    p { margin: 0 0 22px; color: #cbd5e1; font-size: 0.94rem; line-height: 1.55; }
+    button {
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: none;
+      background: #8b1d2c;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="offline-card">
+    <div class="offline-badge">Cambridge Court World School</div>
+    <h1>You are currently offline</h1>
+    <p>CambridgeClubs could not reach the school server. Check your internet or campus Wi-Fi connection and try again.</p>
+    <button type="button" onclick="window.location.reload()">Retry Connection</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b131e" />
+  <title>Parent Progress &amp; DPDP Consent — CambridgeClubs</title>
+  <link rel="icon" href="/images/favicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/ccws-theme.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #f4f6f9;
+      color: #111824;
+      font-family: var(--font-body, 'DM Sans', sans-serif);
+      padding: 40px 20px 72px;
+    }
+    .pv-wrap { max-width: 680px; margin: 0 auto; }
+    .pv-card {
+      background: #ffffff;
+      border: 1px solid rgba(17, 24, 36, 0.14);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+      margin-bottom: 22px;
+    }
+    .pv-stamp {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #8b1d2c;
+      background: #faecef;
+      border-radius: 999px;
+      padding: 5px 14px;
+      margin-bottom: 12px;
+    }
+    .pv-title {
+      font-family: var(--font-display, 'Champ', sans-serif);
+      font-size: clamp(1.9rem, 4.5vw, 2.7rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.98;
+      margin-bottom: 8px;
+    }
+    .pv-meta { font-size: 0.94rem; color: #475261; margin-bottom: 16px; line-height: 1.5; }
+    .pv-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .pv-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(17, 24, 36, 0.18);
+      background: #f4f6f9;
+      font-family: var(--font-ui);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #111824;
+    }
+    .pv-form { display: flex; flex-direction: column; gap: 14px; margin-top: 14px; }
+    .pv-form input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid rgba(17, 24, 36, 0.24);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f4f6f9;
+      color: #111824;
+    }
+    .pv-check { display: flex; align-items: flex-start; gap: 10px; font-size: 0.92rem; line-height: 1.5; color: #364152; }
+    .pv-btn {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background: #8b1d2c;
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 180ms ease, transform 200ms var(--aw-ease);
+    }
+    .pv-btn:hover { background: #a62436; transform: translateY(-1px); }
+    .pv-status { font-size: 0.9rem; font-weight: 700; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <main class="pv-wrap">
+    <section class="pv-card" id="pvMainCard" data-aw-reveal>
+      <div class="pv-stamp" id="pvSchoolName">Parent Read-Only Progress View</div>
+      <h1 class="pv-title" id="pvStudentName">Loading Student Record…</h1>
+      <p class="pv-meta" id="pvStudentMeta"></p>
+      <div id="pvBadgesWrap">
+        <strong style="font-size:0.88rem;">Earned Honours &amp; Badges</strong>
+        <div class="pv-badges" id="pvBadges"></div>
+      </div>
+    </section>
+
+    <section class="pv-card" id="pvConsentCard" data-aw-reveal>
+      <div class="pv-stamp">DPDP Act Guardian Consent</div>
+      <h2 style="font-family:var(--font-display,'Champ',sans-serif);font-size:1.35rem;margin-bottom:6px;color:#111824;">Verifiable Parental Approval</h2>
+      <p style="font-size:0.92rem;color:#475261;line-height:1.55;">
+        Under India's DPDP Act, guardian consent is required before enabling public student portfolio links.
+      </p>
+      <form class="pv-form" id="pvConsentForm">
+        <label style="font-size:0.86rem;font-weight:700;">Parent / Guardian Full Name
+          <input type="text" id="pvGuardianName" placeholder="e.g. Rajesh Verma" required style="margin-top:6px;" />
+        </label>
+        <label class="pv-check">
+          <input type="checkbox" id="pvConsentCheck" />
+          <span>I confirm I am the parent or guardian and consent to co-curricular participation tracking and club record storage.</span>
+        </label>
+        <label class="pv-check">
+          <input type="checkbox" id="pvPublicCheck" />
+          <span>Allow my child to share a read-only public Digital Portfolio link (optional).</span>
+        </label>
+        <button type="submit" class="pv-btn" id="pvSaveConsentBtn" data-aw-magnetic>Save Guardian Consent</button>
+        <div class="pv-status" id="pvConsentStatus"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/js/awwwards-engine.js"></script>
+  <script>
+    (async function () {
+      const token = new URLSearchParams(window.location.search).get('token') || '';
+      const statusEl = document.getElementById('pvConsentStatus');
+      if (!token) {
+        document.getElementById('pvStudentName').textContent = 'Missing Parent Link Token';
+        document.getElementById('pvConsentCard').style.display = 'none';
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/public/parent-view?token=' + encodeURIComponent(token));
+        const d = await res.json();
+        if (!res.ok) throw new Error(d.error || 'Could not load parent view');
+
+        document.getElementById('pvSchoolName').textContent = `${d.schoolName} · ${d.frameworkLabel || 'SEWA'}`;
+        document.getElementById('pvStudentName').textContent = d.student.name || d.student.enrollmentNo;
+        document.getElementById('pvStudentMeta').textContent =
+          `${d.clubName} · ${d.student.grade || ''} ${d.student.section || ''} · House: ${d.student.house || '—'} · ID: ${d.student.enrollmentNo}`;
+
+        const badgesEl = document.getElementById('pvBadges');
+        badgesEl.innerHTML = d.badges.length
+          ? d.badges.map(b => `<span class="pv-badge">${String(b.title || b.badgeName || 'Badge')}</span>`).join('')
+          : '<span style="font-size:0.88rem;color:#475261;">No badges awarded yet this term.</span>';
+
+        document.getElementById('pvConsentCheck').checked = Boolean(d.student.guardianConsent);
+        document.getElementById('pvPublicCheck').checked = Boolean(d.student.portfolioPublic);
+      } catch (err) {
+        document.getElementById('pvStudentName').textContent = err.message;
+        document.getElementById('pvConsentCard').style.display = 'none';
+      }
+
+      document.getElementById('pvConsentForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        statusEl.textContent = 'Saving…';
+        try {
+          const res = await fetch('/api/public/parent-consent', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              token,
+              guardianName: document.getElementById('pvGuardianName').value.trim(),
+              guardianConsent: document.getElementById('pvConsentCheck').checked,
+              portfolioPublic: document.getElementById('pvPublicCheck').checked
+            })
+          });
+          const out = await res.json();
+          if (!res.ok) throw new Error(out.error || 'Failed to save consent');
+          statusEl.style.color = '#166534';
+          statusEl.textContent = out.guardianConsent
+            ? 'Guardian consent verified and recorded.'
+            : 'Guardian consent withdrawn; public portfolio disabled.';
+        } catch (err) {
+          statusEl.style.color = '#991b1b';
+          statusEl.textContent = err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -130,6 +130,11 @@
           return matchFilter && matchQuery;
         });
 
+        if (typeof window.ccwsRenderShowcaseDeck === 'function') {
+          window.ccwsRenderShowcaseDeck(filtered, activeClubs, { filterKey, query });
+          return;
+        }
+
         filtered.forEach((c, i) => {
           const row = document.createElement('div');
           row.className = 'club-row visible' + (i % 2 !== 0 ? ' flip' : '');
@@ -502,11 +507,11 @@
       if (!lbl || !fill) return;
       if (isDone) {
         lbl.textContent = 'Match Found (3/3)';
-        fill.style.width = '100%';
+        fill.style.transform = 'scaleX(1)';
       } else {
         const clamped = Math.min(3, Math.max(1, step));
         lbl.textContent = `Step ${clamped} of 3`;
-        fill.style.width = `${Math.round((clamped / 3) * 100)}%`;
+        fill.style.transform = `scaleX(${(clamped / 3).toFixed(4)})`;
       }
     }
 

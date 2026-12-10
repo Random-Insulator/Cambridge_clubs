@@ -3,440 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TedEd Club — CambridgeClubs</title>
-  <link rel="stylesheet" href="../style.css?v=5" />
-  <link rel="stylesheet" href="../club-v2.css" />
-  <link rel="icon" href="../images/favicon.jpg" type="image/jpeg">
+  <meta name="theme-color" content="#f8f7f3" />
+  <meta name="description" content="TED-Ed Club — Student-led talks on ideas worth spreading, narrative storytelling, and stage presence." />
+  <title>TED-Ed Club — CCWS Clubs</title>
+  <link rel="icon" href="../images/favicon.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="../parabolic-motion.css" />
+  <link rel="stylesheet" href="../explore-scrolly.css" />
+  <link rel="stylesheet" href="../club-page.css?v=3" />
 </head>
-<body class="v2-page">
+<body class="ex-light-page cl-page" data-club-id="teded">
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- ─── NAV (Fixed Global) ────────────────────────────────────── -->
-  <nav>
-    <a href="../explore.html" class="nav-logo">
-      CCWS <span class="cool-clubs">Clubs</span>
-    </a>
-    <div class="nav-links">
-      <a href="../explore.html">Home</a>
-      <div class="nav-divider"></div>
-      <a class="active" href="../teded/teded.html">TedEd</a>
-      <a href="../robotics/robotics.html">Robotics</a>
-      <a href="../cookery/cookery.html">Cookery</a>
-      <a href="../drama/drama.html">Theatre</a>
-      <a href="../eco/eco.html">Eco</a>
-      <a href="../technogrades/technogrades.html">Science</a>
-      <a href="../literary/literary.html">Literary</a>
-    </div>
-    <button class="nav-chat-btn" title="Find my club">
-      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="10" rx="2" />
-        <circle cx="12" cy="5" r="2" />
-        <path d="M12 7v4" />
-        <line x1="8" y1="16" x2="8" y2="16" />
-        <line x1="16" y1="16" x2="16" y2="16" />
-      </svg>
+  <!-- Top-left: 3 bars Index Menu | Center: Brand | Top-right: Join this club -->
+  <header class="ex-topbar" id="exTopBar">
+    <button type="button" class="ex-menu-btn" id="exMenuBtn" aria-label="Open Clubs Menu" aria-expanded="false" aria-controls="exIndexOverlay">
+      <span></span>
+      <span></span>
+      <span></span>
     </button>
-  </nav>
 
-  <!-- ─── BREADCRUMB ───────────────────────────────────────────── -->
-  <div style="position:absolute; top:74px; left:0; right:0; z-index:10; padding:12px clamp(28px, 5vw, 84px); max-width:1680px; margin:0 auto;">
-    <a href="../explore.html" style="font-size:13px; color:#111; text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-weight:700; opacity:0.65; transition:opacity 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.65'">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;"><polyline points="15 18 9 12 15 6"/></svg>
-      Back to all clubs
+    <a href="../explore.html" class="ex-topbar-brand" data-school-link="explore.html">
+      <span data-brand-short-name>CCWS</span> <span class="cool-clubs">Clubs</span>
     </a>
-  </div>
 
+    <a href="#join" class="cl-top-join v2-join-btn">Join this club &rarr;</a>
+  </header>
 
-  <!-- ═══════════════════════════════════════════════════════════
-       SECTION 1 — HERO
-       ═══════════════════════════════════════════════════════════ -->
-  <section class="v2-hero" id="heroSection">
-
-    <!-- Ambient glowing color orbs -->
-
-    <!-- Live Animated Parabolic SVG Waves (updated in JS at 60fps) -->
-    <div class="v2-hero-waves" id="heroWaves">
-      <svg viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path id="heroWave1" fill="var(--club-color-dark, #c93630)" opacity="0.32"
-          d="M0,520 C320,440 640,580 920,480 C1180,390 1340,460 1440,490 L1440,900 L0,900 Z" />
-        <path id="heroWave2" fill="var(--club-color, #e8504a)" opacity="0.45"
-          d="M0,620 C360,540 720,680 1020,570 C1220,500 1360,580 1440,600 L1440,900 L0,900 Z" />
-        <path id="heroWave3" fill="var(--club-color-light, rgba(232,80,74,0.45))" opacity="0.5"
-          d="M0,720 C380,660 760,760 1100,680 C1280,640 1380,700 1440,710 L1440,900 L0,900 Z" />
-        <path id="heroWave4" fill="#ffffff"
-          d="M0,770 C400,710 800,820 1150,740 C1290,710 1390,760 1440,770 L1440,900 L0,900 Z" />
+  <aside class="ex-index-overlay" id="exIndexOverlay" aria-hidden="true" aria-label="Clubs Navigation Index">
+    <div class="ex-index-crest" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,160 C320,24 620,16 720,80 C820,144 1120,136 1440,12 L1440,160 L0,160 Z" />
       </svg>
     </div>
 
-    <div class="v2-hero-inner">
+    <div class="ex-index-body">
+      <div class="ex-index-head">
+        <div class="ex-index-mark">
+          <strong data-brand-school-name>CAMBRIDGE COURT WORLD SCHOOL</strong>
+          <span>Societies Index</span>
+        </div>
+        <button type="button" class="ex-index-close" id="exIndexCloseBtn">Close &times;</button>
+      </div>
 
-      <!-- Left Column: Typography & Action -->
-      <div class="v2-hero-text">
-        <h1 class="v2-club-title">Ted<em>Ed.</em></h1>
+      <div class="ex-menu-grid">
+        <ol class="ex-menu-list" id="adriIndexList"></ol>
 
-        <p class="v2-club-desc">
-          TED-Ed Clubs are dynamic incubators where students transform from passive observers into powerful advocates for their own ideas. Master narrative storytelling, conduct rigorous research, and develop the confidence to deliver talks that catalyze change.
-        </p>
-
-        <div class="v2-hero-actions">
-          <a class="v2-hero-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSd3xvyh201gn3BJKcMsP9XizXj8MEzj4VJZh903YDPbuktZMw/viewform" target="_blank">
-            Join this club
-        </a>
+        <div class="ex-menu-preview" id="exMenuPreview">
+          <div class="ex-menu-preview-photo">
+            <img id="exMenuPreviewImg" src="../images/stock/teded_stock.jpg" alt="Club preview" />
+          </div>
+          <h3 class="ex-menu-preview-title" id="exMenuPreviewTitle">TED-Ed Club</h3>
+          <p class="ex-menu-preview-desc" id="exMenuPreviewDesc"></p>
+          <a href="../explore.html" class="ex-menu-preview-cta" id="exMenuPreviewLink">Visit Club &rarr;</a>
         </div>
       </div>
 
-      <!-- Right Column: 3D Perspective Hero Presentation Stage -->
-      <div class="v2-hero-visual" id="heroVisualWrap">
+      <div class="ex-index-foot">
+        <div class="ex-index-foot-links">
+          <a href="../explore.html" data-school-link="explore.html">Explore Societies</a>
+          <a href="../start.html" data-school-link="start.html">Gateway</a>
+          <a href="../student.html" data-school-link="student.html">Student Portal</a>
+          <a href="../portal/mentor.html" data-school-link="portal/mentor.html">Mentor Portal</a>
+        </div>
+        <button type="button" class="ex-menu-ai-pill" id="exMenuAiTrigger">Ask AI to Match Me &rarr;</button>
+      </div>
+    </div>
 
-        <!-- 3D Keynote Stage Showcase Card -->
-        <div class="v2-3d-card" id="hero3dCard">
-          <div class="v2-3d-card-imgwrap">
-            <img src="../images/teded.jpg" alt="TED Talk Stage" id="heroMainStageImg">
-            <div class="v2-3d-card-gradient"></div>
+    <div class="ex-index-trough" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0,0 L1440,0 L1440,16 C1120,140 820,144 720,80 C620,16 320,24 0,148 Z" />
+      </svg>
+    </div>
+  </aside>
 
-            <div class="v2-3d-card-topbar">
-              <div class="v2-3d-live-tag">
-                TED Stage Chapter
+  <main id="main-content">
+    <!-- 3-Slide Sticky Scrollytelling Track -->
+    <section class="cl-story-track" id="clStoryTrack" aria-label="Club showcase">
+      <div class="cl-story-sticky">
+        <canvas id="clStageCanvas" aria-hidden="true"></canvas>
+
+        <div class="cl-story-hud">
+          <!-- Slide 1: ONLY Pure Monumental Club Name + Orbiting Letters -->
+          <div class="cl-slide cl-slide-hero is-current" id="clSlideHero">
+            <div class="cl-hero-pure">
+              <h1 class="cl-hero-title" id="clHeroTitle">Ted<em>Ed.</em></h1>
+            </div>
+          </div>
+
+          <!-- Slide 2: What Happens Here (Visual Graphics Over Parabolic Letter Ribbons) -->
+          <div class="cl-slide cl-slide-happenings" id="clSlideHappenings">
+            <div class="cl-graphic-sheet">
+              <div class="cl-details-top">
+                <h2 class="cl-details-heading" id="clHappeningsHeading">What Happens Here</h2>
+                <p class="cl-reasons-note">Inside the weekly studio workflow</p>
               </div>
-              <div class="v2-soundwave-bars">
-                <span></span><span></span><span></span><span></span><span></span>
+              <div class="cl-happenings-grid" id="clHappeningsGrid"></div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Perfect Club For Over Rosette Letter Pattern -->
+          <div class="cl-slide cl-slide-details" id="clSlideDetails">
+            <div class="cl-details-sheet">
+              <div class="cl-details-top">
+                <h2 class="cl-details-heading">Perfect Club For</h2>
+                <p class="cl-reasons-note" id="clReasonsNote"></p>
               </div>
-            </div>
-
-            <div class="v2-3d-card-content">
-              <div class="v2-3d-card-cat">Spotlight Series 2026</div>
-              <h2 class="v2-3d-card-heading">"The Spark Within: Why Great Ideas Change Everything"</h2>
-              <div class="v2-3d-card-meta">
-                <span>Annual Youth Symposium</span>
-                <span style="color:var(--club-color-mid, #ed6b65); font-weight:700;">Live Presentation</span>
-              </div>
+              <div class="cl-reasons-grid" id="clReasonsGrid"></div>
             </div>
           </div>
         </div>
 
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SECTION 2 — RECENT ACTIVITIES (Clean 2-Steps-Back Style)
-       ═══════════════════════════════════════════════════════════ -->
-    <section class="v2-activities">
-
-    <!-- Ambient Parabolic Background Arc -->
-    <div class="v2-activities-parabolic-bg" aria-hidden="true">
-      <svg viewBox="0 0 1440 360" preserveAspectRatio="none">
-        <path fill="var(--club-color-pale)" opacity="0.45"
-          d="M0,80 C360,220 1080,20 1440,140 L1440,360 L0,360 Z"/>
-      </svg>
-    </div>
-
-    <div class="v2-section-header">
-      <div class="v2-section-cursive-col">
-        <span class="v2-section-cursive-floating">What we've been up to</span>
-      </div>
-      <div class="v2-section-title-wrap">
-        <h2 class="v2-section-title">Recent Activities</h2>
-        <p class="v2-section-subtitle">Keynote showcases, parliamentary debates, and interactive storytelling circles led by student speakers.</p>
-      </div>
-
-      <div class="v2-scroll-arrows">
-        <button class="v2-arrow-btn" id="actPrevBtn" aria-label="Scroll left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6"/>
-          </svg>
-        </button>
-        <button class="v2-arrow-btn" id="actNextBtn" aria-label="Scroll right">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Horizontal scroll track with clean cards -->
-    <div class="v2-activities-scroll" id="activitiesScroll">
-      <!-- Injected via JS -->
-    </div>
-
-
-    <!-- Parabolic Wave Divider into Section 3 (Perfect Club For) -->
-    <div class="v2-parabolic-divider v2-div-act-to-perfect" aria-hidden="true">
-      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill="var(--club-color-light)" opacity="0.3"
-          d="M0,35 C360,110 740,20 1100,85 C1260,105 1370,75 1440,55 L1440,140 L0,140 Z"/>
-        <path fill="var(--club-color-pale)"
-          d="M0,65 C380,130 800,45 1160,105 C1290,125 1390,95 1440,85 L1440,140 L0,140 Z"/>
-      </svg>
-    </div>
-
-  </section>
-
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SECTION 3 — PERFECT CLUB FOR (Clustered Deck & Expand Hover)
-       ═══════════════════════════════════════════════════════════ -->
-  <section class="v2-perfect-for">
-
-    <div class="v2-perfect-for-waves">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="top:0; height:120px; opacity:0.6;">
-        <path fill="var(--club-color, #e8504a)"
-          d="M0,0 C320,80 680,110 1020,60 C1220,30 1380,50 1440,70 L1440,0 Z" />
-      </svg>
-    </div>
-
-    <div class="v2-perfect-for-inner">
-
-      <div class="v2-perfect-for-header">
-        <div class="v2-section-title-wrap">
-          <h2 class="v2-section-title">Perfect Club For</h2>
+        <div class="ex-act-rail cl-act-rail" aria-label="Story steps">
+          <button type="button" class="ex-act-dot is-active" data-act="0" aria-label="Club Name"></button>
+          <button type="button" class="ex-act-dot" data-act="1" aria-label="What Happens Inside"></button>
+          <button type="button" class="ex-act-dot" data-act="2" aria-label="Perfect Club For"></button>
+          <button type="button" class="ex-act-dot" data-act="3" aria-label="Recent Activities Gallery"></button>
+          <button type="button" class="ex-act-dot" data-act="4" aria-label="More Info"></button>
         </div>
 
-        <!-- Cursive quote in the middle of header -->
-        <div class="v2-perfect-for-cursive-note">
-          Consider us your personal<br>idea launchpad
-        </div>
-
-        <a class="v2-join-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd3xvyh201gn3BJKcMsP9XizXj8MEzj4VJZh903YDPbuktZMw/viewform" target="_blank">
-          Join this club
-        </a>
-      </div>
-
-      <!-- Clustered Fanned Deck (Overlapping cards that expand on hover) -->
-      <div class="v2-reason-cards-wrap">
-        <div class="v2-reason-cards">
-
-          <!-- Card 1: Cyan -->
-          <div class="v2-reason-card card-cyan">
-            <span class="v2-reason-step">Reason #1</span>
-            <div class="v2-reason-illustration">
-              <svg viewBox="0 0 64 64">
-                <rect x="24" y="10" width="16" height="26" rx="8" stroke-width="2.5"/>
-                <line x1="24" y1="20" x2="40" y2="20" stroke-width="2"/>
-                <line x1="24" y1="26" x2="40" y2="26" stroke-width="2"/>
-                <path d="M16 28 C16 38 48 38 48 28" stroke-width="2.5"/>
-                <line x1="32" y1="40" x2="32" y2="52" stroke-width="2.5"/>
-                <line x1="20" y1="52" x2="44" y2="52" stroke-width="3"/>
-                <path d="M10 20 C6 26 6 32 10 38" stroke-width="2" stroke-dasharray="2 3"/>
-                <path d="M54 20 C58 26 58 32 54 38" stroke-width="2" stroke-dasharray="2 3"/>
-              </svg>
-            </div>
-            <h3 class="v2-reason-title">Future Public Speakers</h3>
-            <p class="v2-reason-desc">If you get butterflies before speaking — this is your space. We teach members how to convert nervous energy into stage charisma, command pacing, and project with conviction.</p>
-          </div>
-
-          <!-- Card 2: Pink -->
-          <div class="v2-reason-card card-pink">
-            <span class="v2-reason-step">Reason #2</span>
-            <div class="v2-reason-illustration">
-              <svg viewBox="0 0 64 64">
-                <path d="M22 28 C22 18 42 18 42 28 C42 34 37 38 37 42 L27 42 C27 38 22 34 22 28 Z" stroke-width="2.5"/>
-                <line x1="28" y1="46" x2="36" y2="46" stroke-width="2.5"/>
-                <line x1="30" y1="50" x2="34" y2="50" stroke-width="2.5"/>
-                <path d="M30 36 L30 30 L34 30 L34 36" stroke-width="2"/>
-                <line x1="32" y1="8" x2="32" y2="13" stroke-width="2.5"/>
-                <line x1="16" y1="15" x2="20" y2="19" stroke-width="2.5"/>
-                <line x1="48" y1="15" x2="44" y2="19" stroke-width="2.5"/>
-                <line x1="12" y1="28" x2="16" y2="28" stroke-width="2.5"/>
-                <line x1="52" y1="28" x2="48" y2="28" stroke-width="2.5"/>
-              </svg>
-            </div>
-            <h3 class="v2-reason-title">Creative Thinkers</h3>
-            <p class="v2-reason-desc">Have a perspective that doesn't fit the ordinary mold? We help imaginative minds give structured narrative form to abstract thoughts and connect them to world issues.</p>
-          </div>
-
-          <!-- Card 3: Yellow -->
-          <div class="v2-reason-card card-yellow">
-            <span class="v2-reason-step">Reason #3</span>
-            <div class="v2-reason-illustration">
-              <svg viewBox="0 0 64 64">
-                <path d="M36 12 L44 26 L38 30 L30 16 Z" stroke-width="2.5"/>
-                <rect x="28" y="10" width="10" height="4" rx="1" stroke-width="2"/>
-                <path d="M42 26 C48 30 50 40 46 48 C42 54 32 54 28 50" stroke-width="2.5"/>
-                <line x1="18" y1="46" x2="34" y2="46" stroke-width="2.5"/>
-                <rect x="14" y="52" width="36" height="4" rx="2" stroke-width="2.5"/>
-                <circle cx="45" cy="38" r="3" stroke-width="2"/>
-              </svg>
-            </div>
-            <h3 class="v2-reason-title">Research Enthusiasts</h3>
-            <p class="v2-reason-desc">Passion meets rigor. Learn how to dig past surface facts, verify scientific and historical data, and weave complex findings into relatable, memorable stories.</p>
-          </div>
-
-          <!-- Card 4: Purple -->
-          <div class="v2-reason-card card-purple">
-            <span class="v2-reason-step">Reason #4</span>
-            <div class="v2-reason-illustration">
-              <svg viewBox="0 0 64 64">
-                <circle cx="32" cy="32" r="16" stroke-width="2.5"/>
-                <ellipse cx="32" cy="32" rx="26" ry="9" transform="rotate(-25 32 32)" stroke-width="2.2" stroke-dasharray="4 3"/>
-                <path d="M20 22 C26 26 38 26 44 22" stroke-width="1.8"/>
-                <path d="M20 42 C26 38 38 38 44 42" stroke-width="1.8"/>
-                <circle cx="48" cy="18" r="2.5" fill="#111"/>
-              </svg>
-            </div>
-            <h3 class="v2-reason-title">Change-Makers</h3>
-            <p class="v2-reason-desc">Words have consequences. TedEd gives young leaders the platform to advocate for community progress, challenge dogma, and spark tangible initiatives.</p>
-          </div>
-
+        <div class="ex-scroll-cue" id="clScrollCue" aria-hidden="true">
+          <span class="cue-line"></span>
+          <span>Scroll to morph</span>
+          <span class="cue-line"></span>
         </div>
       </div>
+    </section>
 
-    </div>
-      <!-- Parabolic Wave Crest into Section 4 (Club Details) -->
-    <div class="v2-parabolic-divider v2-div-perfect-to-details" aria-hidden="true">
-      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill="var(--club-color-dark)" opacity="0.35"
-          d="M0,65 C360,10 740,120 1120,40 C1280,10 1380,50 1440,60 L1440,160 L0,160 Z"/>
-        <path fill="var(--club-color)"
-          d="M0,95 C400,30 800,150 1180,60 C1300,30 1390,80 1440,90 L1440,160 L0,160 Z"/>
+    <!-- Scroll-Reactive Parabolic Bridge: Perfect Club For -> Recent Activities -->
+    <div class="cl-wave-transition" id="clBridgeToGallery" aria-hidden="true" style="background: var(--cl-ground);">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path class="cl-wave-layer" fill="var(--brand-primary)" opacity="0.09" d="M-80,55 C320,125 680,10 1080,82 C1270,115 1380,45 1520,55 L1520,130 L-80,130 Z" />
+        <path class="cl-wave-layer" fill="var(--club-accent)" opacity="0.16" d="M-80,75 C360,15 760,120 1140,48 C1310,16 1410,72 1520,66 L1520,130 L-80,130 Z" />
+        <path class="cl-wave-layer" fill="var(--cl-ground)" d="M-80,92 C400,128 800,32 1180,96 C1320,118 1420,76 1520,84 L1520,130 L-80,130 Z" />
       </svg>
     </div>
 
-  </section>
+    <!-- Scroll-Driven Chande Spatial Gallery (10 Stock-Imaged Activities on Same Plane) -->
+    <section class="cl-gallery-track" id="clGalleryTrack" aria-labelledby="clActivitiesHeading">
+      <div class="cl-gallery-sticky">
+        <div class="cl-container">
+          <div class="cl-gallery-header">
+            <div>
+              <h2 class="cl-sec-title" id="clActivitiesHeading">Recent Activities</h2>
+              <p class="cl-sec-sub">Keep scrolling to glide through 10 sessions on the plane, drag to pan, or click any photo for the full story.</p>
+            </div>
+            <div class="cl-gallery-controls">
+              <span class="cl-depth-pill" id="clGalleryDepthPill">1 / 10</span>
+              <button type="button" class="cl-arrow-btn" id="clGalPrevBtn" aria-label="Previous depth layer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <button type="button" class="cl-arrow-btn" id="clGalNextBtn" aria-label="Next depth layer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
 
-
-  <!-- ═══════════════════════════════════════════════════════════
-       SECTION 4 — CLUB DETAILS (Glassmorphism & Crisp SVG Icons)
-       ═══════════════════════════════════════════════════════════ -->
-  <section class="v2-details">
-
-    <div class="v2-details-waves">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="top:0; height:100px; opacity:0.18;">
-        <path fill="#fff"
-          d="M0,80 C360,160 720,40 1080,120 C1280,160 1380,80 1440,90 L1440,0 L0,0 Z" />
-      </svg>
-    </div>
-
-    <div class="v2-details-inner">
-      <h2 class="v2-details-title">Club Details</h2>
-
-      <div class="v2-details-groups">
-        <div class="v2-details-group">
-          <div class="v2-details-group-label">Leadership &amp; Eligibility</div>
-          <!-- Card 1: Mentor -->
-        <div class="v2-detail-card">
-          <div class="v2-detail-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
+        <div class="cl-container" style="flex:1; display:flex; min-height:0;">
+          <div class="cl-g3-stage" id="clGalleryStage">
+            <svg class="cl-g3-topo" viewBox="0 0 1200 580" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="none" stroke="rgba(15, 28, 41, 0.06)" stroke-width="1.4" d="M-40,120 C240,20 520,230 820,90 C990,10 1120,95 1240,70" />
+              <path fill="none" stroke="rgba(139, 29, 44, 0.08)" stroke-width="1.4" d="M-40,280 C280,170 590,390 910,240 C1050,175 1140,235 1240,210" />
+              <path fill="none" stroke="rgba(184, 140, 40, 0.09)" stroke-width="1.4" d="M-40,450 C310,360 640,530 960,410 C1080,365 1160,420 1240,395" />
+              <g stroke="rgba(15, 28, 41, 0.14)" stroke-width="1.2">
+                <line x1="180" y1="112" x2="180" y2="124" /><line x1="174" y1="118" x2="186" y2="118" />
+                <line x1="590" y1="212" x2="590" y2="224" /><line x1="584" y1="218" x2="596" y2="218" />
+                <line x1="940" y1="142" x2="940" y2="154" /><line x1="934" y1="148" x2="946" y2="148" />
+                <line x1="340" y1="422" x2="340" y2="434" /><line x1="334" y1="428" x2="346" y2="428" />
+                <line x1="820" y1="442" x2="820" y2="454" /><line x1="814" y1="448" x2="826" y2="448" />
+              </g>
             </svg>
+            <div class="cl-g3-field" id="clGalleryField"></div>
+            <div class="cl-g3-hint-bar" aria-hidden="true">
+              <span class="cl-g3-hint-chip">Scroll or drag across the plane &middot; Click any photo for full story</span>
+            </div>
           </div>
-          <div class="v2-detail-card-label">Club Mentor</div>
-          <div class="v2-detail-card-value">Ms. Shipika</div>
-          <div class="v2-detail-card-sub">Department of English &amp; Oratory</div>
-        </div>
-          <!-- Card 4: Open To -->
-        <div class="v2-detail-card">
-          <div class="v2-detail-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-          </div>
-          <div class="v2-detail-card-label">Open To &amp; Venue</div>
-          <div class="v2-detail-card-value">Grades VIII – X</div>
-          <div class="v2-detail-card-sub">Auditorium / Conference Hall</div>
-        </div>
-        </div>
-        <div class="v2-details-group">
-          <div class="v2-details-group-label">Weekly Schedule</div>
-          <!-- Card 2: Meeting Days -->
-        <div class="v2-detail-card">
-          <div class="v2-detail-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-              <line x1="16" y1="2" x2="16" y2="6"/>
-              <line x1="8" y1="2" x2="8" y2="6"/>
-              <line x1="3" y1="10" x2="21" y2="10"/>
-            </svg>
-          </div>
-          <div class="v2-detail-card-label">Meeting Days</div>
-          <div class="v2-detail-card-value">Every Mon / Tue</div>
-          <div class="v2-detail-card-sub">Every Monday &amp; Tuesday</div>
-        </div>
-          <!-- Card 3: Time -->
-        <div class="v2-detail-card">
-          <div class="v2-detail-card-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
-          </div>
-          <div class="v2-detail-card-label">Meeting Time</div>
-          <div class="v2-detail-card-value">2:00 – 2:50 PM</div>
-          <div class="v2-detail-card-sub">50-minute structured sessions</div>
-        </div>
         </div>
       </div>
+    </section>
 
-      <!-- Bottom Callout CTA -->
-      <div class="v2-details-cta">
-        <div class="v2-details-cta-text">
-          <span>Ready to share your idea?</span>
-          Join fellow students already making an impact
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;"><a href="../student.html?club=TedEd%20Club" style="color:#ffffff; font-size:13.5px; font-weight:700; text-decoration:underline; text-underline-offset:4px;">Student Portal</a><a class="v2-join-btn-dark" href="https://docs.google.com/forms/d/e/1FAIpQLSd3xvyh201gn3BJKcMsP9XizXj8MEzj4VJZh903YDPbuktZMw/viewform" target="_blank">
-          Join TedEd
-        </a></div>
-      </div>
-
-    </div>
-      <!-- Parabolic Wave Trough into Footer -->
-    <div class="v2-parabolic-divider v2-div-details-to-footer" aria-hidden="true">
-      <svg viewBox="0 0 1440 140" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#1a1a1c" opacity="0.5"
-          d="M0,30 C380,110 760,20 1120,80 C1280,100 1380,60 1440,40 L1440,140 L0,140 Z"/>
-        <path fill="#0d0d0e"
-          d="M0,70 C400,130 800,40 1160,110 C1300,130 1390,90 1440,70 L1440,140 L0,140 Z"/>
+    <!-- Scroll-Reactive Parabolic Bridge: Recent Activities -> More Info -->
+    <div class="cl-wave-transition" id="clBridgeToLedger" aria-hidden="true" style="background: var(--cl-ground);">
+      <svg viewBox="0 0 1440 130" preserveAspectRatio="none">
+        <path class="cl-wave-layer" fill="var(--brand-accent)" opacity="0.22" d="M-80,52 C340,12 720,122 1100,42 C1270,12 1390,62 1520,52 L1520,130 L-80,130 Z" />
+        <path class="cl-wave-layer" fill="var(--brand-gold)" opacity="0.18" d="M-80,76 C400,26 800,118 1180,58 C1320,35 1410,76 1520,72 L1520,130 L-80,130 Z" />
+        <path class="cl-wave-layer" fill="var(--brand-primary)" d="M-80,88 C420,28 820,126 1200,56 C1330,34 1420,74 1520,82 L1520,130 L-80,130 Z" />
       </svg>
     </div>
 
-  </section>
+    <!-- More Info: White-Label Operational Ledger (School Only, Zero SEWA) -->
+    <section class="cl-ledger-section" id="clLedgerSection" aria-labelledby="clLedgerHeading">
+      <div class="cl-container">
+        <div class="cl-ledger-head">
+          <h2 class="cl-sec-title" id="clLedgerHeading">More Info &amp; Schedule</h2>
+          <span class="cl-ledger-term" id="clActiveTermPill"><span data-brand-short-name>CCWS</span> Student Society</span>
+        </div>
 
+        <div class="cl-ledger-grid">
+          <div class="cl-ledger-cell">
+            <div class="cl-ledger-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+              Club Mentor
+            </div>
+            <div class="cl-ledger-value" id="clMentorName">Ms. Shipika</div>
+            <div class="cl-ledger-sub" id="clMentorRole">Department of English & Oratory</div>
+          </div>
 
-  <!-- ─── FOOTER (Clean, No Emojis) ─────────────────────────────── -->
-  <footer class="v2-footer">
-    Presented By CCWS Clubs
+          <div class="cl-ledger-cell">
+            <div class="cl-ledger-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+              Eligibility
+            </div>
+            <div class="cl-ledger-value" id="clGrades">Grades VIII – X</div>
+            <div class="cl-ledger-sub" data-brand-school-name>Cambridge Court World School</div>
+          </div>
+
+          <div class="cl-ledger-cell">
+            <div class="cl-ledger-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              Meeting Days
+            </div>
+            <div class="cl-ledger-value" id="clDays">Every Mon & Tue</div>
+            <div class="cl-ledger-sub" id="clVenue">Auditorium / Conference Hall</div>
+          </div>
+
+          <div class="cl-ledger-cell">
+            <div class="cl-ledger-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Session Timing
+            </div>
+            <div class="cl-ledger-value" id="clTiming">2:00 – 2:50 PM</div>
+            <div class="cl-ledger-sub" id="clFormat">50-minute studio sessions</div>
+          </div>
+        </div>
+
+        <div class="cl-ledger-cta">
+          <div>
+            <div class="cl-ledger-cta-title" id="clLedgerCtaTitle">Ready to join TED-Ed?</div>
+            <p class="cl-ledger-cta-sub">Apply online, check status with your claim code, or ask Club AI to match your interests.</p>
+          </div>
+          <div class="cl-ledger-cta-actions">
+            <button type="button" class="cl-ledger-portal-link" id="clLedgerAiBtn" style="background:none;border:none;cursor:pointer;">Ask Club AI</button>
+            <a href="../student.html" class="cl-ledger-portal-link" data-club-portal-link>Student Portal</a>
+            <a href="#join" class="cl-btn-light v2-join-btn">Join this club &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cl-wave-transition" aria-hidden="true" style="background: var(--brand-primary); height: clamp(56px, 7vw, 90px);">
+      <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+        <path fill="var(--cl-ground)" d="M-80,44 C360,96 760,8 1140,68 C1290,90 1410,58 1520,46 L1520,96 L-80,96 Z" />
+      </svg>
+    </div>
+  </main>
+
+  <footer class="cl-footer">
+    <div class="cl-container">
+      <div class="cl-footer-inner">
+        <div class="cl-footer-brand">
+          <span data-brand-school-name>Cambridge Court World School</span> &middot; Student Societies
+        </div>
+        <div class="cl-footer-links">
+          <a href="../explore.html" data-school-link="explore.html">All Clubs</a>
+          <a href="../start.html" data-school-link="start.html">Gateway</a>
+          <a href="../student.html" data-club-portal-link>Student Portal</a>
+          <a href="../portal/mentor.html" data-school-link="portal/mentor.html">Mentor Portal</a>
+        </div>
+      </div>
+    </div>
   </footer>
 
-
-  <!-- ─── CHAT FAB (Sleek SVG Sparkles, No Emojis) ──────────────── -->
-  <button class="chat-fab">
-    <div class="chat-fab-label">Chat with Club Buddy</div>
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="11" width="18" height="10" rx="2" />
-      <circle cx="12" cy="5" r="2" />
-      <path d="M12 7v4" />
-      <line x1="8" y1="16" x2="8" y2="16" />
-      <line x1="16" y1="16" x2="16" y2="16" />
-    </svg>
-  </button>
-
   <div class="chat-panel" id="chatPanel">
-    <img src="../images/giti.png" class="giti-mascot-img" alt="Giti">
     <div class="chat-header">
       <div class="chat-header-info">
-        <div class="chat-header-title">Club Buddy</div>
-        <div class="chat-header-status">Club Finder AI</div>
+        <div class="chat-header-title">Club Finder AI</div>
+        <div class="chat-header-status">3-step smart match</div>
       </div>
-      <button class="chat-close" id="chatClose">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </button>
     </div>
+    <div class="chat-progress-bar" id="chatProgressBar">
+      <span id="chatStepLabel">Step 1 of 3</span>
+      <div class="chat-progress-track">
+        <div class="chat-progress-fill" id="chatProgressFill"></div>
+      </div>
+    </div>
     <div class="chat-messages" id="chatMessages">
       <div class="msg bot">
-        <div style="font-size:11px; color:#c17d12; margin-bottom:4px; font-weight:700;">Club Buddy</div>
-        Hi! I'm Club Buddy. Tell me what you're passionate about, and I'll find the perfect club for you.
+        <div style="font-size:11px; color:#8b1d2c; margin-bottom:4px; font-weight:700;">Club Finder</div>
+        Tell me what kind of things you enjoy doing, or pick a starter below:
+        <div class="chat-starter-chips">
+          <button type="button" class="chat-chip-btn" data-chip="I enjoy coding, electronics, or science experiments">Robotics &amp; Science</button>
+          <button type="button" class="chat-chip-btn" data-chip="I want to improve speaking, writing, or acting">Speaking, Drama &amp; Writing</button>
+          <button type="button" class="chat-chip-btn" data-chip="I love cooking or caring for the environment">Cookery &amp; Eco</button>
+        </div>
       </div>
     </div>
     <div class="chat-input-area">
-      <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off">
-      <button id="chatSend">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <input type="text" id="chatInput" placeholder="Type your interests..." autocomplete="off" />
+      <button type="button" id="chatSend" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="22" y1="2" x2="11" y2="13"></line>
           <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
         </svg>
@@ -444,58 +333,13 @@
     </div>
   </div>
 
-
-  <!-- ─── SCRIPTS ──────────────────────────────────────────────── -->
-  <script src="../nav-previews.js"></script>
-  <script src="../main.js"></script>
-  <script src="teded.js"></script>
-
-  <!-- Chat FAB logic -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var fab = document.querySelector('.chat-fab');
-      var panel = document.getElementById('chatPanel');
-      var chatPulse = document.querySelector('.chat-pulse');
-      var navChatBtn = document.querySelector('.nav-chat-btn');
-      var chatClose = document.getElementById('chatClose');
-
-      function openChat() {
-        if (!panel) return;
-        panel.classList.add('active');
-        if (fab) {
-          fab.style.animation = 'none';
-          fab.style.webkitAnimation = 'none';
-          setTimeout(function() { fab.style.bottom = '70px'; }, 50);
-          fab.style.transform = 'none';
-          fab.style.boxShadow = 'none';
-          if (chatPulse) chatPulse.style.display = 'none';
-        }
-      }
-
-      function closeChat() {
-        if (!panel) return;
-        panel.classList.remove('active');
-        if (fab) {
-          fab.style.bottom = '24px';
-          setTimeout(function() {
-            fab.style.animation = 'mascotBob 3s ease-in-out infinite';
-            fab.style.webkitAnimation = 'mascotBob 3s ease-in-out infinite';
-          }, 50);
-          fab.style.transform = 'none';
-          fab.style.boxShadow = '';
-          if (chatPulse) chatPulse.style.display = '';
-        }
-      }
-
-      if (fab) fab.addEventListener('click', function() {
-        if (panel.classList.contains('active')) closeChat();
-        else openChat();
-      });
-      if (navChatBtn) navChatBtn.addEventListener('click', openChat);
-      if (chatClose) chatClose.addEventListener('click', closeChat);
-    });
+  <script type="module">
+    import { applySchoolBranding } from '../js/shared/branding.js';
+    applySchoolBranding();
   </script>
-
+  <script src="../club-data.js?v=3"></script>
+  <script src="../club-page.js?v=3"></script>
+  <script src="../main.js"></script>
   <script src="../page-transitions.js"></script>
   <script src="../perf.js"></script>
 </body>
